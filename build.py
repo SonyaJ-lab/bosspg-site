@@ -15,6 +15,9 @@ ROOT = Path(__file__).parent
 SRC = ROOT / "src"
 OUT = ROOT / "docs"
 SITE = "https://www.bosspg.com"
+# Set BASE=/bosspg-site to build the GitHub preview address instead of the live domain.
+import os
+BASE = os.environ.get("BASE", "").rstrip("/")
 
 # Google Apps Script web app that receives form posts (writes the Google
 # Sheet, emails info@bosspg.com, posts to Slack). Set after deploying it.
@@ -302,7 +305,15 @@ def build():
     (OUT / "404.html").write_text(page("404", "Page not found | Boss Property Group",
                                        "This page has moved.", "", nf, []), encoding="utf-8")
 
-    (OUT / "CNAME").write_text("www.bosspg.com\n", encoding="utf-8")
+    if BASE:
+        # preview build served from a sub-folder: prefix every site-root link, and don't claim the domain
+        for f in OUT.rglob("*.html"):
+            t = f.read_text(encoding="utf-8")
+            t = re.sub(r'(href|src)="/(?!/)', r'\1="%s/' % BASE, t)
+            t = t.replace('url=/', 'url=%s/' % BASE)
+            f.write_text(t, encoding="utf-8")
+    else:
+        (OUT / "CNAME").write_text("www.bosspg.com\n", encoding="utf-8")
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
     (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % SITE, encoding="utf-8")
     sm = "\n".join("  <url><loc>%s</loc></url>" % u for u in urls)
