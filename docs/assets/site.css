@@ -234,7 +234,7 @@
 .legal-page ul { padding-left: 22px; }
 .renter-card { background: var(--band); border-radius: 8px; padding: 24px 26px; margin-top: 28px; }
 
-/* Richer lavender (Sonya, 2026-12-02): the preview's #F4EAFF tint read too pale. */
+/* Richer lavender (2026-12-02): the preview's #F4EAFF tint read too pale. */
 :root { --purple-soft: #ECD9FF; }
 .hero, .about-hero { background: linear-gradient(180deg, #E2C4FF 0%, #F1E3FF 55%, var(--white) 100%); }
 table.compare td.us { background: #E9D2FF; }

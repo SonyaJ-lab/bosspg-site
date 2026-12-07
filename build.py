@@ -129,7 +129,7 @@ PAGES = [
      "10 years of local experience. MLS access, pricing insight and negotiation on your side.", "/buyers/"),
     ("about-us", "about", "About Boss Property Group | Local Metro Atlanta Real Estate",
      "Boss Property Group is a locally owned real estate company serving Fulton, Gwinnett, Cobb, Hall and "
-     "Forsyth counties, led by licensed Georgia Associate Broker Sonya Johnson.", "/about-us/"),
+     "Forsyth counties, led by a licensed Georgia Associate Broker.", "/about-us/"),
     ("privacy-policy", "privacy", "Privacy Policy | Boss Property Group",
      "How Boss Property Group collects, uses and protects your information.", ""),
     ("terms-of-use", "terms", "Terms of Use | Boss Property Group",
