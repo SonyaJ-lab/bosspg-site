@@ -238,3 +238,32 @@
 :root { --purple-soft: #ECD9FF; }
 .hero, .about-hero { background: linear-gradient(180deg, #E2C4FF 0%, #F1E3FF 55%, var(--white) 100%); }
 table.compare td.us { background: #E9D2FF; }
+
+/* ---------- Photo upgrade (2026-12-07): free Unsplash photos, hotlinked, until real deal photos exist ---------- */
+.hero.photo { --hero-img: none; background:
+    linear-gradient(100deg, rgba(14,12,18,0.90) 0%, rgba(14,12,18,0.78) 48%, rgba(52,28,84,0.45) 100%),
+    var(--hero-img) center / cover no-repeat; color: #fff; padding-block: 84px 92px; }
+.hero.photo h1 { color: #fff; }
+.hero.photo .kicker { color: var(--purple); }
+.hero.photo .lead, .hero.photo .call { color: #dcdce2; }
+.hero.photo .checks li { color: #fff; }
+.hero.photo .call a, .hero.photo .call strong { color: #fff; }
+.about-hero.photo { background:
+    linear-gradient(100deg, rgba(14,12,18,0.88) 0%, rgba(14,12,18,0.70) 55%, rgba(52,28,84,0.40) 100%),
+    var(--hero-img) center / cover no-repeat; color: #fff; padding-block: 96px 88px; }
+.about-hero.photo h1 { color: #fff; }
+.about-hero.photo .kicker { color: var(--purple); }
+.about-hero.photo .lead { color: #dcdce2; }
+.step .ph { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; display: block; margin-bottom: 16px; }
+.step .ph + .n { margin-top: -40px; margin-left: 14px; position: relative; border: 3px solid var(--white); }
+.who .ph { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; display: block; margin-top: 24px; }
+.closing.photo { background:
+    linear-gradient(rgba(14,12,18,0.82), rgba(14,12,18,0.82)),
+    var(--hero-img) center / cover no-repeat; }
+.closing.photo .wrap { padding-block: 88px; }
+@media (max-width: 900px) {
+  .hero.photo, .about-hero.photo { background:
+    linear-gradient(rgba(14,12,18,0.84), rgba(14,12,18,0.84)), var(--hero-img) center / cover no-repeat; padding-block: 56px 64px; }
+}
+.hero.photo .form-card { color: var(--ink); }
+.hero.photo .form-card .consent a { color: var(--ink); }
